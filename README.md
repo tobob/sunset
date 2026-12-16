@@ -9,8 +9,7 @@
 </p>
 
 <p align="center">
-  <a href="https://apps.apple.com/app/id6829735608"><img src="https://toolbox.marketingtools.apple.com/api/v2/badges/download-on-the-app-store/black/en-us" height="48" alt="Download on the App Store" /></a><br/>
-  More apps by the same author: <a href="https://pastelki.club/en/apps?utm_source=github&utm_medium=readme&utm_campaign=sunset">pastelki.club/en/apps</a>
+  <a href="https://apps.apple.com/app/id6829735608"><img src="https://toolbox.marketingtools.apple.com/api/v2/badges/download-on-the-app-store/black/en-us" height="48" alt="Download on the App Store" /></a>
 </p>
 
 <p align="center">
