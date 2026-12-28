@@ -1,0 +1,12 @@
+{
+  "_doc": "App Store texts for the version after 1.0 (prepared 2026-12-28, waiting for Bob's OK). Not pushed anywhere: Sunset has no store.config.json, enter them in App Store Connect with the next version. pl is a new locale.",
+  "en-US": {
+    "subtitle": "Sunrise times and sun widget",
+    "keywords": "daylight,offline,solar noon,day length,dawn,dusk,sunup,sundown,lock screen,calculator"
+  },
+  "pl": {
+    "subtitle": "Wschód i zachód słońca",
+    "keywords": "świt,zmierzch,widget,długość dnia,ekran blokady,południe słoneczne,godziny,bez internetu",
+    "promo": "Dzisiejszy wschód i zachód słońca w aplikacji, na ekranie głównym i na ekranie blokady. Działa bez internetu. Interfejs po angielsku."
+  }
+}
