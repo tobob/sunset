@@ -34,3 +34,4 @@ Godziny wschodu i zachodu słońca dla bieżącej lokalizacji, liczone offline n
 - 2026-11-16 — przeniesiona do studio (`studio/apps/sunset`)
 - 2026-11-16 — 1.0 opublikowana w App Store (Sunset Info); link w README i jako homepage repo
 - 2026-12-28 17:17 — ASO 2026-12-28: nowe słowa kluczowe/podtytuły na następną wersję w repo, czekają na OK Boba; studio metadata nie uruchamiane (studio/docs/ASO-2026-12-28.md)
+- 2026-12-30 — fix widgetu blokady: ucięte godziny („07…”). Przyczyna: `Image` z `@expo/ui` bez modyfikatora `font` ma stałe 24 pt, więc ikony zabierały miejsce tekstom; każda ikona w widgecie musi mieć `font` albo `size`. Niewydane (następna wersja 1.0.1)

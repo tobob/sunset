@@ -7,6 +7,7 @@ versions are the store versions (`expo.version`). Store "What's New" texts per l
 ## [Unreleased]
 
 ### Fixed
+- Lock Screen widget shows the full sunrise and sunset times instead of cutting them off ("07…"); with the 12-hour clock each time gets its own line.
 - Home Screen and Lock Screen widgets get the location right after the first launch, instead of waiting for the next update.
 
 ## [1.0.0] - 2026-11-03

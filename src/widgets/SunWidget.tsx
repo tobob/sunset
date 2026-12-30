@@ -1,6 +1,7 @@
 import { HStack, Image, Spacer, Text, VStack } from "@expo/ui/swift-ui";
 import {
   containerBackground,
+  dynamicTypeSize,
   font,
   foregroundStyle,
   lineLimit,
@@ -125,57 +126,74 @@ const SunWidgetLayout = (
     return (
       <HStack modifiers={rootModifiers}>
         <Image systemName="sunset.fill" />
-        <Text>{"↑" + props.sunrise + "  ↓" + props.sunset}</Text>
+        <Text>{"↑" + props.sunrise + " ↓" + props.sunset}</Text>
       </HStack>
     );
   }
 
   // ---------- Lock screen: rectangular ----------
   if (family === "accessoryRectangular") {
+    // Without a `font` modifier `Image` is a fixed 24 pt, which left the times too little width
+    // ("07…"), so every icon here needs one.
+    const lockTime = (symbol: "sunrise.fill" | "sunset.fill", time: string) => (
+      <HStack spacing={3}>
+        <Image
+          systemName={symbol}
+          modifiers={[font({ textStyle: "caption" })]}
+        />
+        <Text
+          modifiers={[
+            font({ textStyle: "headline" }),
+            monospacedDigit(),
+            lineLimit(1),
+            minimumScaleFactor(0.6),
+          ]}
+        >
+          {time}
+        </Text>
+      </HStack>
+    );
+    // "07:44" fits twice in one row, "7:44 AM" does not: 12-hour times get a row each and take
+    // the place of the day length.
+    const twelveHour = props.sunrise.length > 5 || props.sunset.length > 5;
     return (
-      <HStack modifiers={rootModifiers}>
+      // Three lines do not fit the fixed lock screen slot above this text size.
+      <HStack
+        modifiers={[...rootModifiers, dynamicTypeSize({ max: "xLarge" })]}
+      >
         <VStack alignment="leading" spacing={1}>
           <Text
             modifiers={[
-              font({ textStyle: "headline" }),
+              font({ textStyle: twelveHour ? "caption" : "headline" }),
               lineLimit(1),
               minimumScaleFactor(0.7),
             ]}
           >
             {props.place}
           </Text>
-          <HStack spacing={4}>
-            <Image systemName="sunrise.fill" />
-            <Text
-              modifiers={[
-                monospacedDigit(),
-                lineLimit(1),
-                minimumScaleFactor(0.7),
-              ]}
-            >
-              {props.sunrise}
-            </Text>
-            <Spacer minLength={4} />
-            <Image systemName="sunset.fill" />
-            <Text
-              modifiers={[
-                monospacedDigit(),
-                lineLimit(1),
-                minimumScaleFactor(0.7),
-              ]}
-            >
-              {props.sunset}
-            </Text>
-          </HStack>
-          <Text
-            modifiers={[
-              font({ textStyle: "caption" }),
-              foregroundStyle({ type: "hierarchical", style: "secondary" }),
-              lineLimit(1),
-            ]}
-          >
-            {props.dayLength + " of daylight"}
-          </Text>
+          {twelveHour ? (
+            <VStack alignment="leading" spacing={1}>
+              {lockTime("sunrise.fill", props.sunrise)}
+              {lockTime("sunset.fill", props.sunset)}
+            </VStack>
+          ) : (
+            <VStack alignment="leading" spacing={1}>
+              <HStack spacing={8}>
+                {lockTime("sunrise.fill", props.sunrise)}
+                {lockTime("sunset.fill", props.sunset)}
+              </HStack>
+              <Text
+                modifiers={[
+                  font({ textStyle: "caption" }),
+                  foregroundStyle({ type: "hierarchical", style: "secondary" }),
+                  lineLimit(1),
+                  minimumScaleFactor(0.7),
+                ]}
+              >
+                {props.dayLength + " of daylight"}
+              </Text>
+            </VStack>
+          )}
         </VStack>
         <Spacer minLength={0} />
       </HStack>
